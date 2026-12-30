@@ -15,7 +15,7 @@ function save(){
  p.last=Date.now()
  try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}
 }
-function resize(){stage.style.setProperty('--zoom',Math.min(document.body.clientWidth/512,document.body.clientHeight/872))}
+function resize(){const zoom=Math.min(document.body.clientWidth/512,document.body.clientHeight/872);stage.style.setProperty('--zoom',zoom);stage.style.setProperty('--space',Math.min(114,Math.max(0,document.body.clientHeight/zoom/2-436))+'px')}
 resize();addEventListener('resize',resize)
 function art(name,s=1,style=''){
  const [x,y,w,h]=atlas[name]
@@ -76,7 +76,7 @@ function home(){
  return html
 }
 function menu(n=screenId){
- game=null;finishedAt=0;hide();screenId=n;touches.clear();selection=null;hud.innerHTML='';canvas.hidden=true;page.hidden=false
+ stage.classList.remove('balkans');game=null;finishedAt=0;hide();screenId=n;touches.clear();selection=null;hud.innerHTML='';canvas.hidden=true;page.hidden=false
  document.body.style.setProperty('--surface',n===2?'#c7c7c7':'#c7cfe7')
  page.innerHTML=[storePage,squad,home,upgrades,album][n]()+nav()
  if($('#preview')){let m=Regions.board(p.level);m.zones.forEach((a,i)=>a.i=i);Draw.mini($('#preview'),m)}
@@ -119,7 +119,7 @@ function squad(){
 }
 function storePage(){
  const pack=(icon,val,pay,i)=>`<div class="card">${art(icon,1.4)}<strong>${val}</strong>${cta('trade:'+i,pay,i%3?'blue':'')}</div>`
- return `<div class="sheet" style="padding-top:72px">${bar()}<h2 class="ribbon">ПОДАРКИ</h2><div class="shopgrid">${pack('chest','Сундук','ЗАБРАТЬ',0)}${pack('card','Карта',art('coin',.8)+'250',1)}${pack('gems','10',art('coin',.8)+'500',2)}</div>
+ return `<div class="sheet" style="padding-top:calc(72px + var(--space,0px))">${bar()}<h2 class="ribbon">ПОДАРКИ</h2><div class="shopgrid">${pack('chest','Сундук','ЗАБРАТЬ',0)}${pack('card','Карта',art('coin',.8)+'250',1)}${pack('gems','10',art('coin',.8)+'500',2)}</div>
  <h2 class="ribbon">МОНЕТЫ</h2><div class="shopgrid">${pack('coin','100','БЕСПЛАТНО',3)}${pack('coin','600',art('gem',.7)+'10',4)}${pack('coin','1 500',art('gem',.7)+'20',5)}</div>
  <h2 class="ribbon">СНАБЖЕНИЕ</h2><div class="shopgrid">${pack('supply','15','БЕСПЛАТНО',6)}${pack('supply','100',art('gem',.7)+'5',7)}${pack('supply','630',art('gem',.7)+'25',8)}</div></div>`
 }
@@ -164,7 +164,7 @@ function spin(){
 function start(duel=false,boost=0){
  hide();page.hidden=true;page.innerHTML='';hud.innerHTML='';canvas.hidden=false;touches.clear();selection=null;finishedAt=0
  document.body.style.setProperty('--surface','#dfdfdf')
- game=Battle.create(p.level,p,duel,boost);Draw.mount(canvas,game,sheet)
+ game=Battle.create(p.level,p,duel,boost);stage.classList.toggle('balkans',game.kind===0);Draw.mount(canvas,game,sheet)
  showBuffs=!duel&&!boost
  buffUntil=performance.now()+3600
  if(showBuffs)hud.innerHTML=`<div class="boost" style="pointer-events:none"><h3 class="white">ВЫБЕРИ УСИЛЕНИЕ</h3>${row(['ДОПОЛНИТЕЛЬНАЯ БАЗА','СКОРОСТЬ ПРОИЗВОДСТВА +100%','СКОРОСТЬ ПЕРЕМЕЩЕНИЯ +100%'].map((t,i)=>btn('buff:'+(i+1),t+art('up'+(i+1))+'<span>'+art('supply',.6)+' 15</span>','card','pointer-events:auto')).join(''))}</div>`
@@ -189,7 +189,7 @@ function result(){
  save()
  }
  const title=duel?(win?'ИГРОК 1 ПОБЕДИЛ':'ИГРОК 2 ПОБЕДИЛ'):win?'РЕГИОН ЗАЧИЩЕН':'ПОРАЖЕНИЕ'
- game=null;canvas.hidden=true;page.hidden=false;hud.innerHTML=''
+ stage.classList.remove('balkans');game=null;canvas.hidden=true;page.hidden=false;hud.innerHTML=''
  document.body.style.setProperty('--surface','#1e2231')
  page.innerHTML=`<div class="result">${win||duel?art('wins'):art('captain',.85)}<h1 class="white">${title}</h1>
  <article><h2 style="margin:10px auto 18px;font-size:25px">${duel?'PVP':'ВАША НАГРАДА'}</h2>
@@ -206,7 +206,7 @@ function down(e){
  if(!game||game.done||stopped||e.button>0)return
  e.preventDefault();dropBuffs()
  const {x,y}=point(e)
- if(x<101&&y<195){pause();return}
+ if(x<101&&y<178){pause();return}
  let kind=x>421&&y<205?'speed':x>386&&y>787?'drop':null
  if(kind&&!game.duel){
  if(Battle.power(game,kind))tone(760,.19)

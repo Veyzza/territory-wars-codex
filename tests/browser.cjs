@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null)
  console.log('Offline cache ready')
  await snapshot('menu')
- for(const t of ['tab:3','upgrade:0','tab:1','sub:2','tab:4','tab:0','tab:2','wheel','close','levels','close','settings','close'])await tap(t)
+ for(const t of ['tab:3','upgrade:0','tab:1','sub:2','tab:4','tab:0','tab:2','wheel','close','levels','close','settings','close']){await tap(t);if(['tab:0','tab:1','tab:3','tab:4','wheel'].includes(t))await snapshot(t.replace(':',''))}
  await ctx.setOffline(true)
  await page.reload()
  await page.waitForFunction(()=>sheet.complete&&sheet.naturalWidth===1024)

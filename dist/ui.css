@@ -26,8 +26,8 @@ h1,h2,h3,p{margin:0}
 .counters button{background:#fcfcfc;height:43px;width:127px;border:1.6px solid #7182b7;border-radius:9px;color:#19191b;flex-direction:row;font-size:23px}
 .counters .gear{width:43px;border-color:#a6b0d1}
 .counters span{flex:1}
-.counters i{width:41px;height:100%;display:flex;align-items:center;justify-content:center;background:#e8eaf5;border-radius:8px 0 0 8px;position:relative;font-style:normal}
-.counters i:after{content:"+";position:absolute;bottom:-4px;right:0;font:900 24px/1 Arial;color:#2fb52c;-webkit-text-stroke:1px #147a09;text-shadow:0 0 2px white}
+.counters i:not(.art){width:41px;height:100%;display:flex;align-items:center;justify-content:center;background:#e8eaf5;border-radius:8px 0 0 8px;position:relative;font-style:normal}
+.counters i:not(.art):after{content:"+";position:absolute;bottom:-4px;right:0;font:900 24px/1 Arial;color:#2fb52c;-webkit-text-stroke:1px #147a09;text-shadow:0 0 2px white}
 .nav{position:absolute;bottom:0;height:71px;width:100%;background:#dde0ef;border-top:2px solid #9fa8c8;border-bottom:1px solid #96a4c6;z-index:4}
 .nav button{flex:1;height:100%;border-right:1px solid #99a7c7;font-size:16px}
 .nav button:last-child{border:0}
@@ -44,8 +44,8 @@ h1,h2,h3,p{margin:0}
 .cta{min-height:54px;padding:8px 19px;background:linear-gradient(#4fc646 0 53%,#40b939 53%);border:1px solid #277e22;box-shadow:0 4px #27871d;border-radius:9px;font-size:22px;gap:8px;flex-direction:row}
 .blue{background:linear-gradient(#508bff 60%,#4278e7 60%);border-color:#3866c6;box-shadow:0 4px #355fbd}
 .violet{background:linear-gradient(130deg,#a432db,#f054f9,#ad31e6);border-color:#8823be;box-shadow:0 4px #7722ac}
-.tiny{display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:-.3px;width:80px;height:31px;background:linear-gradient(#47bf42 50%,#37a132 50%);border-radius:6px;border:2px solid white;box-shadow:0 0 0 1.6px #596387;z-index:1;margin-top:-3px}
-.tiny.dark{background:linear-gradient(#747fa6 50%,#535f91 50%)}
+.tiny{display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:-.45px;width:82px;height:31px;background:linear-gradient(#47bf42 50%,#37a132 50%);border-radius:6px;border:2px solid white;box-shadow:0 0 0 1.6px #596387;z-index:1;margin-top:-3px}
+.tiny.dark{font-size:11.5px;background:linear-gradient(#747fa6 50%,#535f91 50%)}
 .pass{border:2px solid #ebecfb;border-radius:9px;width:170px;height:60px;background:#6286d7;box-shadow:0 0 0 1px #3c4766}
 .pass .title{width:185px;border-radius:5px;padding:8px 0 8px 28px;background:#4f87f8;font-size:13px;position:relative;top:-6px;border:1px solid #375ebb}
 .pass .track{font-size:12px;background:#231f24;border:3px solid #515771;color:white;border-radius:8px;width:140px;margin-bottom:8px}
@@ -125,3 +125,20 @@ h1,h2,h3,p{margin:0}
 [data-a=colors].card{min-height:56px}
 [data-a=openCard]{height:84px;top:21px}
 .shopgrid .card .art{max-width:130px}
+.boost{top:95px;height:228px;background:linear-gradient(#454a6380,transparent);border-radius:8px}
+.boost .row{margin-top:9px}
+.boost button{font-size:12px;padding:8px 4px;height:149px;line-height:1.13}
+#page{overflow:visible}
+.counters{top:calc(21px - var(--space,0px))}
+.nav{bottom:calc(0px - var(--space,0px))}
+.sheet{top:calc(0px - var(--space,0px));bottom:calc(70px - var(--space,0px));padding-top:var(--space,0px)}
+.sheet .counters{top:21px}
+.sheet .stats,.sheet .demo,.sheet .loot,.sheet .uprow,.sheet>.place,.sheet .topscene>.place,.sheet .stand{margin-top:var(--space,0px)}
+.sheet .squadgrid{padding-bottom:calc(70px + var(--space,0px))}
+.result{inset:calc(0px - var(--space,0px)) 0}
+.result .counters{top:21px}
+[data-a=idle],[data-a=pass].pass{margin-top:calc(-.52 * var(--space,0px))}
+[data-a=league],[data-a=pvp],[data-a=play]{margin-top:calc(.48 * var(--space,0px))}
+.route,[data-a=calendar],[data-a=missions]{margin-top:calc(.32 * var(--space,0px))}
+#stage:before{top:calc(-1 * var(--space,0px));bottom:calc(-1 * var(--space,0px))}
+.balkans:after{content:"";position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:calc(var(--space,0px) + 32px);pointer-events:none;background:#e5c7c7;clip-path:polygon(0 0,21% 0,19% 34%,14% 52%,13% 73%,13.5% 90%,9.4% 100%,0 100%,0 0,21.8% 0,44% 0,46% 43%,45% 51%,50% 77%,49% 89%,45.9% 100%,10.7% 100%,15% 91%,14.8% 66%,16% 53%,21% 35%,22% 0)}
