@@ -120,3 +120,8 @@ h1,h2,h3,p{margin:0}
 .boost .row{margin-top:16px}
 .boost button{width:150px;height:166px;font-size:15px;justify-content:space-around;gap:6px;color:#525f87}
 .swatch{width:66px;height:66px;border:4px solid white;box-shadow:0 1px 3px #5055727a;border-radius:12px;font-size:28px;color:white}
+[data-a=pvp]{flex-direction:column;gap:4px;padding:3px}
+[data-a=calendar] .art{pointer-events:none}
+[data-a=colors].card{min-height:56px}
+[data-a=openCard]{height:84px;top:21px}
+.shopgrid .card .art{max-width:130px}

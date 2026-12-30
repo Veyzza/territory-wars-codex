@@ -61,7 +61,7 @@ function nav(){
 function home(){
  let n=p.level,hard=n%3===0,route=Math.max(1,hard?n-3:n-(n-1)%3),last=Math.min(300,hard?n:route+2)
  const side=(x,y,name,a,label,gray=false)=>at(x,y,a,art(name)+'<span class="tiny '+(gray?'dark':'')+'">'+label+'</span>','',90)
- const progress=Math.min(60,p.stars%60)
+ const progress=Math.min(60,p.stars)
  let html=bar()+at(173,117,'pass',art('ticket',1,pos(-24,-16))+'<div class="title">БОЕВОЙ ПРОПУСК</div>'+art('star',1,pos(5,23))+'<div class="track">'+progress+'/60</div>', 'pass '+(p.stars>=60?'alert':''))+
  at(98,185,'levels',n===18?art('europe',1.015):'<canvas id="preview" width="512" height="720" style="height:366px;width:263px"></canvas>','',316,354,'Выбор уровня')+
  side(20,227,'lady','tab:1','ГЕНЕРАЛ')+side(398,224,'car','rush','НАЧАТЬ')+
@@ -303,7 +303,7 @@ function action(a,v){
 }
 stage.addEventListener('click',e=>{
  const target=e.target.closest('button[data-a]')
- if(!target){if(e.target===layer)hide();return}
+ if(!target){if(e.target===layer&&!game)hide();return}
  const [key,value]=target.dataset.a.split(':')
  tone();action(key,Number(value))
 })

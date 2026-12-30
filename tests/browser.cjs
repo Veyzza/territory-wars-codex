@@ -16,6 +16,7 @@ const server=http.createServer((req,res)=>{
  const ctx=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844},deviceScaleFactor:2})
  try{
  const errors=[]
+ const snapshot=async name=>{fs.mkdirSync('screenshots',{recursive:true});await page.screenshot({path:'screenshots/'+name+'.png',scale:'css'})}
  const page=await ctx.newPage()
  page.on('pageerror',err=>{errors.push(err.message);console.error(err)})
  page.setDefaultTimeout(7500)
@@ -25,6 +26,7 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>navigator.serviceWorker.ready)
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null)
  console.log('Offline cache ready')
+ await snapshot('menu')
  for(const t of ['tab:3','upgrade:0','tab:1','sub:2','tab:4','tab:0','tab:2','wheel','close','levels','close','settings','close'])await tap(t)
  await ctx.setOffline(true)
  await page.reload()
@@ -37,6 +39,7 @@ const server=http.createServer((req,res)=>{
  await page.touchscreen.tap(...pt(380,540))
  await page.waitForFunction(()=>game.captured>0)
  console.log('Offline reload, upgrade, touch attack OK')
+ await snapshot('battle')
  await page.touchscreen.tap(...pt(50,137))
  await tap('restart')
  await page.mouse.move(...pt(396,622));await page.mouse.down()
@@ -45,10 +48,12 @@ const server=http.createServer((req,res)=>{
  console.log('Mouse drag and restart OK')
  await page.evaluate(()=>{for(const z of game.zones)if(z.team)z.team=1;game.flights=[]})
  await page.locator('.result').waitFor()
+ await page.waitForTimeout(300);await snapshot('result')
  assert.equal(await page.evaluate(()=>p.level),19)
  await tap('tab:2')
  await tap('play')
  assert.equal(await page.evaluate(()=>game.level),19)
+ await snapshot('italy')
  await page.touchscreen.tap(...pt(50,137));await tap('tab:2')
  await tap('pvp');await tap('duel')
  assert(await page.evaluate(()=>game.duel))
